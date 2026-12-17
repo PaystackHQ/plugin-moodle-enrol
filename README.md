@@ -9,7 +9,7 @@ This plugin helps admins and webmasters use Paystack as the payment gateway. Thi
 
 ## Requirements
 
-- PHP with the 19 Nov 2026 security fixes, which include critical remote code execution and PHP-FPM request smuggling flaws (CVE-2026-115560, CVE-2026-129289; [php.net advisory](https://www.php.net/releases/8_2_36.php)): **8.2.36, 8.3.37, 8.4.28, 8.5.13 or later**. These also contain the 21 Oct 2026 fixes. PHP 8.1 and older no longer receive security fixes.
+- PHP with the 17 Dec 2026 security fixes, which include critical flaws in the Apache module (mod_php), MySQL string escaping and shell escaping (CVE-2026-151113, CVE-2026-150630, CVE-2026-151070, CVE-2026-128988; [php.net announcement](https://www.php.net/archive/2026.php#2026-12-17-1), [ChangeLog](https://www.php.net/ChangeLog-8.php)): **8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1 or later**. These releases also include the 19 Nov and 21 Oct 2026 fixes. PHP 8.1 and older no longer receive security fixes, and PHP 8.2 reaches end of life on 31 Dec 2026.
 - A Moodle version that supports your PHP version ([Moodle and PHP](https://docs.moodle.org/dev/Moodle_and_PHP)). Moodle 4.5 requires PHP 8.1 or later; Moodle 5.0 and 5.1 require PHP 8.2 or later and support PHP 8.4. The plugin has been tested on Moodle 4.5 with PHP 8.3.36 and on Moodle 5.1 with PHP 8.4.27.
 
 ## Installation
