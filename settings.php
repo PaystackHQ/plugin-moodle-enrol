@@ -35,7 +35,7 @@ global $CFG, $OUTPUT;
 
 if ($ADMIN->fulltree) {
     $webhook = "$CFG->wwwroot/enrol/paystack/webhook.php";
-    $url = "https://dashboard.paystack.com/#/settings/developer";
+    $url = "https://dashboard.paystack.com/v2/developers/webhooks";
     $text = '<p>Add this Webhook Url <span style="color:blue; text-decoration:underline;">' . $webhook . '</span> to your paystack account developer settings page <a href="' . $url .'" target="_blank">here</a></p>';
     $settings->add(new admin_setting_heading(
         'enrol_paystack_enrolname_short',

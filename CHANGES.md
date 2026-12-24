@@ -6,7 +6,7 @@
 
 ### Before you update
 
-- **Create a webhook signing secret.** In the Paystack Dashboard, open Settings > API Keys & Webhooks and create a signing secret (`whsec_…`). After updating, paste it into the Test or Live webhook signing secret field. Until you do, Moodle rejects every webhook. Students who return to Moodle after paying are still enrolled, but students who close the payment window before returning aren't.
+- **Get your webhook signing secret.** In the Paystack Dashboard, open Developers > API configuration and copy the webhook signing secret (`whsec_…`). After updating, paste it into the Test or Live webhook signing secret field. Until you do, Moodle rejects every webhook. Students who return to Moodle after paying are still enrolled, but students who close the payment window before returning aren't.
 - **Your current keys keep working.** Payments continue with the secret key and public key you already saved. You don't need to change anything to keep taking payments.
 
 ### What's new

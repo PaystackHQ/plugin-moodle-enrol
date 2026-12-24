@@ -55,7 +55,7 @@ The permission check runs only when a key is saved on the settings page. A key s
 
 ## Webhooks and the webhook signing secret
 
-Webhooks are accepted only when they are signed with your **webhook signing secret** (`whsec_…`). This applies whichever key type you use. Create the secret in the Paystack Dashboard under Settings > API Keys & Webhooks, and paste it into the matching Test or Live field.
+Webhooks are accepted only when they are signed with your **webhook signing secret** (`whsec_…`). This applies whichever key type you use. Find the secret in the Paystack Dashboard under Developers > API configuration, and paste it into the matching Test or Live field.
 
 Without a signing secret, every webhook is rejected and the settings page shows a warning. Students who complete payment are still enrolled when they return from checkout.
 

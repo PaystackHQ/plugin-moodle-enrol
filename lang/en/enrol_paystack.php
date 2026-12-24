@@ -93,7 +93,7 @@ $string['webhook'] = 'Paystack Webhook Url';
 $string['webhook_desc'] = 'Add this Webhook Url "{$a->webhook}" to your paystack account developer settings page <a href="{$a->url}">here</a>';
 $string['test_webhooksecret'] = 'Test webhook signing secret';
 $string['live_webhooksecret'] = 'Live webhook signing secret';
-$string['webhooksecret_desc'] = 'Required. Without it every webhook is rejected — including on sites upgraded from 1.4, which used to check webhooks with the secret key. Starts with whsec_. Create it in the Paystack Dashboard under Settings > API Keys & Webhooks. Students are still enrolled when they return from checkout.';
+$string['webhooksecret_desc'] = 'Required. Without it every webhook is rejected — including on sites upgraded from 1.4, which used to check webhooks with the secret key. Starts with whsec_. Find it in the Paystack Dashboard under Developers > API configuration. Students are still enrolled when they return from checkout.';
 $string['webhooksecret_invalid'] = 'The webhook signing secret must start with whsec_ and be at least 22 characters with no spaces.';
 $string['secret_saved'] = 'Saved. Leave blank to keep it.';
 $string['secret_saved_last4'] = 'Saved: …{$a}. Leave blank to keep it.';
