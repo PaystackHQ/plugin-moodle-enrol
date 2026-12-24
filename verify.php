@@ -45,12 +45,11 @@ if (empty($_POST) or !empty($_GET)) {
     throw new moodle_exception('invalidrequest', 'core_error');
 }
 
-$sorry = get_string('paystack_sorry', 'enrol_paystack');
 $home = $CFG->wwwroot . '/';
 
 $reference = optional_param('reference', '', PARAM_RAW);
 if (empty(optional_param('paystack-trxref', '', PARAM_RAW)) || !\enrol_paystack\paystack::is_valid_reference($reference)) {
-    notice($sorry, $home);
+    notice(get_string('paystack_sorry', 'enrol_paystack'), $home);
 }
 
 $plugin = enrol_get_plugin('paystack');
@@ -59,7 +58,7 @@ $paystack = new \enrol_paystack\paystack('moodle-enrol', $plugin->get_publickey(
 $res = $paystack->verify_transaction($reference);
 if ($res['data'] === null) {
     \enrol_paystack\util::notify_key_failure($res['http'], (object) ['reference' => $reference]);
-    notice($sorry, $home);
+    notice(\enrol_paystack\util::return_message(null, $reference), $home);
 }
 
 $outcome = \enrol_paystack\enrolment::process($res['data'], $reference, 'return', $USER->id, $paystack);
@@ -72,4 +71,4 @@ if ($result === 'enrolled' || $result === 'already_enrolled') {
     redirect($courseurl, get_string('paymentthanks', '', $fullname));
 }
 
-notice($sorry, $courseurl);
+notice(\enrol_paystack\util::return_message($result, $reference), $courseurl);

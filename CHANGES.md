@@ -16,6 +16,7 @@
 - **Signed webhooks.** Webhooks are accepted only when they're signed with your webhook signing secret. The old check against the secret key is removed.
 - **Safer payment checks.** Before enrolling a student, Moodle confirms that the payment matches the course's price and currency, the student who paid, and the active mode. A payment reference can only be used once.
 - **Saved keys stay hidden.** Keys are never shown again after saving. The page shows the last four characters and a **Remove the saved key** option.
+- **Clearer message when a payment can't be confirmed.** Students are asked not to pay again and get a reference to give the site administrator.
 - **No key, no payment button.** If there's no usable key for the active mode, students see a message instead of a payment button they couldn't complete.
 
 ### After you update

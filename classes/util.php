@@ -112,6 +112,21 @@ final class util {
     }
 
     /**
+     * What to tell a student who returns from checkout without being enrolled.
+     *
+     * @param string|null $status status from enrolment::process(), or null when Paystack couldn't verify the payment
+     * @param string $reference
+     * @return string HTML
+     */
+    public static function return_message($status, $reference) {
+        // The student may have been charged in these cases, so don't invite a second payment.
+        if (in_array($status, [null, 'busy', 'payment_mismatch'], true)) {
+            return get_string('payment_unconfirmed', 'enrol_paystack', s($reference));
+        }
+        return get_string('paystack_sorry', 'enrol_paystack');
+    }
+
+    /**
      * Mark the key and secret settings as sensitive for admin presets exports.
      *
      * Does nothing when the site has no sensible settings list yet.

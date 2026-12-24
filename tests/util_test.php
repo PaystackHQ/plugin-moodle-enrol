@@ -99,4 +99,19 @@ class util_test extends \advanced_testcase {
         $this->assertStringNotContainsString(self::RK, $messages[0]->subject);
         $this->assertStringNotContainsString(self::RK, $messages[0]->fullmessage);
     }
+
+    public function test_return_message_when_the_student_may_have_paid(): void {
+        foreach ([null, 'busy', 'payment_mismatch'] as $status) {
+            $message = util::return_message($status, 'ref_123');
+            $this->assertStringContainsString("don't pay again", $message);
+            $this->assertStringContainsString('ref_123', $message);
+        }
+        $this->assertStringNotContainsString('<b>', util::return_message(null, '<b>x</b>'));
+    }
+
+    public function test_return_message_for_other_outcomes_does_not_mention_a_payment(): void {
+        foreach (['not_successful', 'not_ours', 'wrong_user', 'already_used'] as $status) {
+            $this->assertSame(get_string('paystack_sorry', 'enrol_paystack'), util::return_message($status, 'ref_123'));
+        }
+    }
 }
